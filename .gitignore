@@ -1,0 +1,24 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets & local config (copy .env.example -> .env)
+.env
+.env.local
+**/*credentials*.json
+
+# Local mock GCS storage (LOCAL_MOCK_MODE=true)
+.local_storage/
+
+# Google ADK dev server sessions/artifacts and `adk eval` history
+.adk/
+**/.adk/
+
+# Local SQLite databases
+*.db
+
+# Node / Next.js (Phase 5)
+node_modules/
+.next/

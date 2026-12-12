@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GCP_REGION": "asia-south1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(uv run *)",
+      "Bash(uv add *)",
+      "Bash(uv sync *)",
+      "Bash(adk *)",
+      "Bash(npm run *)",
+      "Bash(npx *)",
+      "Bash(docker compose *)",
+      "Bash(git status)",
+      "Bash(git diff *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/*credentials*.json)",
+      "Bash(rm -rf *)",
+      "Bash(gcloud * delete *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c \"import sys, json; data=json.load(sys.stdin); p=data.get('tool_input',{}).get('file_path',''); print('Modified:', p)\""
+          }
+        ]
+      }
+    ]
+  }
+}

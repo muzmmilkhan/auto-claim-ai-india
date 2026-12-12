@@ -1,0 +1,53 @@
+[project]
+name = "auto-claim-ai-india"
+version = "0.1.0"
+description = "ACKO-style AI Auto Insurance Claim Settlement Platform for India (Google ADK 2.0 on GCP)"
+readme = "CLAUDE.md"
+requires-python = ">=3.12"
+dependencies = [
+    # --- AI layer (Google ADK 2.0 + Gemini on Vertex AI) ---
+    "google-adk[eval]>=2.0.0",
+    "google-genai>=1.20.0",
+    # --- API layer ---
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "sse-starlette>=2.1.0",
+    "python-multipart>=0.0.9",
+    "httpx>=0.27.0",
+    # --- Data layer (Cloud SQL for PostgreSQL via asyncpg; SQLite for local tests) ---
+    "sqlalchemy[asyncio]>=2.0.30",
+    "asyncpg>=0.29.0",
+    "aiosqlite>=0.20.0",
+    # --- Typed config & schemas ---
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    # IANA zones for Asia/Kolkata incident dates on slim containers without /usr/share/zoneinfo
+    "tzdata>=2024.1",
+    # --- GCP primitives ---
+    "google-cloud-storage>=2.17.0",
+    "google-cloud-pubsub>=2.21.0",
+    "google-cloud-bigquery>=3.25.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.7",
+]
+
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend", "agents"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra --strict-markers"
+filterwarnings = [
+    "ignore::DeprecationWarning:google.*",
+]
